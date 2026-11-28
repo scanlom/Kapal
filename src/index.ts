@@ -8,11 +8,14 @@ import { JsonStore } from "./auth/store.js";
 import { KapalProvider } from "./auth/provider.js";
 import { WikiClient } from "./wiki/client.js";
 import { registerWikiTools } from "./wiki/tools.js";
+import { SanomaruClient } from "./sanomaru/client.js";
+import { registerSanomaruTools } from "./sanomaru/tools.js";
 
 const cfg = loadConfig();
 const resourceUrl = new URL(cfg.publicUrl + cfg.mcpPath);
 const provider = new KapalProvider(new JsonStore(cfg.tokenStorePath), cfg.loginPassword, resourceUrl);
 const wiki = new WikiClient(cfg.wiki);
+const sanomaru = new SanomaruClient(cfg.sanomaru);
 
 const app = express();
 app.set("trust proxy", cfg.trustProxy);
@@ -38,6 +41,7 @@ const auth = requireBearerAuth({
 function buildServer() {
   const s = new McpServer({ name: "kapal", version: "0.1.0" });
   registerWikiTools(s, wiki);
+  registerSanomaruTools(s, sanomaru);
   return s;
 }
 

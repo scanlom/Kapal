@@ -8,7 +8,9 @@ Deployed on this machine and verified: Apache vhost + proxy, systemd service `ka
 
 Layout: `src/index.ts` (Express + Streamable HTTP at `/Kapal`, stateless), `src/auth/` (custom OAuth provider on the SDK's `mcpAuthRouter`: password form at `/login`, DCR limited to the claude.ai callback and loopback, PKCE S256, rotating refresh tokens, hashed tokens in `data/oauth.json`), `src/wiki/` (read-only `wiki_get_page`, `wiki_search`), `deploy/` (Apache vhost + proxy, systemd unit, INSTALL.md rebuild checklist). Port 3939 for Kapal, 8765 for the localhost wiki vhost (8081 is taken by another program of the user's).
 
-Next: add the connector, test on web + iPhone, then add wiki editing, then modules for the user's REST APIs (ask for base URLs / OpenAPI specs).
+**Sanomaru module (read-only) built and tested locally:** `src/sanomaru/`. Sanomaru is the user's Go investing backend at `~/golang/src/github.com/scanlom/Sanomaru` (services read :8081, write :8083, run :8085, gateway :8086, routes under `/blue-lion/<service>/...`, no OpenAPI spec, no auth; they listen on all interfaces, known and deliberately deferred by the user). Tools: `sanomaru_positions`, `sanomaru_watchlist`, `sanomaru_merger_positions`, `sanomaru_projection(symbol)`, `sanomaru_research_notes(symbol, limit, offset)` (journal entries, newest first; raw journal is huge so only date+entry returned), `sanomaru_financials(symbol, years)`. Deliberately omitted: the 123 KB research list, all `write` and `run` endpoints (user chose read-only; revisit writes later with confirmations). Optional env: `SANOMARU_GATEWAY_URL`, `SANOMARU_READ_URL` (defaults to localhost). Financial summary data for some tickers is old (BRKB stops at 2021). Do not read `~/.Sanomaru`: it holds DB and mail credentials.
+
+Next: add the connector, test on web + iPhone (restart service after deploys: `sudo systemctl restart kapal`), then wiki editing, then possibly Sanomaru writes.
 
 ## What Kapal is
 

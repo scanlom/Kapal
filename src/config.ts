@@ -20,6 +20,10 @@ export function loadConfig() {
     trustProxy: Number(process.env.TRUST_PROXY ?? 2),
     loginPassword: req("OAUTH_LOGIN_PASSWORD"),
     tokenStorePath: process.env.TOKEN_STORE_PATH ?? "./data/oauth.json",
+    sanomaru: {
+      gatewayUrl: process.env.SANOMARU_GATEWAY_URL ?? "http://127.0.0.1:8086/blue-lion/gateway",
+      readUrl: process.env.SANOMARU_READ_URL ?? "http://127.0.0.1:8081/blue-lion/read",
+    },
     wiki: {
       apiUrl: req("WIKI_API_URL"),
       botUser: process.env.WIKI_BOT_USER,
