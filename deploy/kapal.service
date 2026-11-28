@@ -1,0 +1,19 @@
+[Unit]
+Description=Kapal MCP server
+After=network.target apache2.service
+
+[Service]
+Type=simple
+User=scanlom
+WorkingDirectory=/home/scanlom/typescript/Kapal
+EnvironmentFile=/home/scanlom/typescript/Kapal/.env
+ExecStart=/usr/local/bin/node dist/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/scanlom/typescript/Kapal/data
+
+[Install]
+WantedBy=multi-user.target
