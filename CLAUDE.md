@@ -4,7 +4,7 @@ Project context, loaded automatically each session. Keep "Current status" below 
 
 ## Current status
 
-Deployed on this machine and verified: Apache vhost + proxy, systemd service `kapal`, wiki tools working against the real wiki with the bot password, OAuth metadata/401 reachable through Cloudflare. **Not yet done:** adding the connector on claude.ai (user could not find "Add custom connector" in the desktop app's Plugins view; try Settings > Connectors or claude.ai in a browser) and testing from claude.ai and the iPhone app.
+Deployed on this machine and verified: Apache vhost + proxy, systemd service `kapal`, wiki tools working against the real wiki with the bot password, OAuth metadata/401 reachable through Cloudflare. **Connector added and working** (verified 2026-11-28 from Apache logs: OAuth, hourly refresh, tool calls from `Claude-User`). Token store is `data/tokens.json` (set in the user's `.env`). Not yet verified from the iPhone app. Observed: each Claude session logs a harmless `400` on `POST /Kapal` before a `200` (cause unknown).
 
 Layout: `src/index.ts` (Express + Streamable HTTP at `/Kapal`, stateless), `src/auth/` (custom OAuth provider on the SDK's `mcpAuthRouter`: password form at `/login`, DCR limited to the claude.ai callback and loopback, PKCE S256, rotating refresh tokens, hashed tokens in `data/oauth.json`), `src/wiki/` (read-only `wiki_get_page`, `wiki_search`), `deploy/` (Apache vhost + proxy, systemd unit, INSTALL.md rebuild checklist). Port 3939 for Kapal, 8765 for the localhost wiki vhost (8081 is taken by another program of the user's).
 
