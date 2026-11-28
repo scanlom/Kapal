@@ -23,6 +23,7 @@ export function loadConfig() {
     sanomaru: {
       gatewayUrl: process.env.SANOMARU_GATEWAY_URL ?? "http://127.0.0.1:8086/blue-lion/gateway",
       readUrl: process.env.SANOMARU_READ_URL ?? "http://127.0.0.1:8081/blue-lion/read",
+      writeUrl: process.env.SANOMARU_WRITE_URL ?? "http://127.0.0.1:8083/blue-lion/write",
     },
     wiki: {
       apiUrl: req("WIKI_API_URL"),
