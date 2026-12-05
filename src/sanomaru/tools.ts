@@ -65,6 +65,44 @@ export function registerSanomaruTools(server: McpServer, s: SanomaruClient) {
   );
 
   server.registerTool(
+    "sanomaru_research_list",
+    {
+      description:
+        "List the user's research universe: active stocks that are neither held nor on the watch list, ordered by confidence then projected 5-year CAGR (best first). " +
+        "About 170 stocks, so it is paged: pass `limit`/`offset`, and optionally `sector` to filter (case-insensitive exact match, e.g. 'Technology'). " +
+        "Use sanomaru_projection for the full detail on one stock. " + GLOSSARY,
+      inputSchema: {
+        limit: z.number().int().min(1).max(100).optional().describe("Rows to return (default 25)"),
+        offset: z.number().int().min(0).optional().describe("Skip this many rows (default 0)"),
+        sector: z.string().min(1).max(60).optional().describe("Only this sector, e.g. Technology"),
+      },
+      annotations,
+    },
+    wrap(async ({ limit, offset, sector }: { limit?: number; offset?: number; sector?: string }) => {
+      let rows: any[] = await s.gateway("enriched-projections-research");
+      if (sector) rows = rows.filter((p) => String(p.sector).toLowerCase() === sector.toLowerCase());
+      const o = offset ?? 0;
+      const l = limit ?? 25;
+      return {
+        total: rows.length,
+        offset: o,
+        returned: Math.min(l, Math.max(rows.length - o, 0)),
+        stocks: rows.slice(o, o + l).map((p) => ({
+          ticker: p.ticker,
+          description: p.description,
+          sector: p.sector,
+          price: p.price,
+          confidence: p.confidence,
+          pe: p.pe,
+          cagr5yr: p.cagr5yr,
+          cagr10yr: p.cagr10yr,
+          projectionDate: day(p.date),
+        })),
+      };
+    }),
+  );
+
+  server.registerTool(
     "sanomaru_merger_positions",
     {
       description:

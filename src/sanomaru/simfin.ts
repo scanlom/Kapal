@@ -41,17 +41,17 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const statementArg = z.enum(KINDS).describe("Which statement: income, balance or cashflow");
 const tickerArg = z.string().describe("Ticker as Sanomaru spells it, e.g. BRKB or ROSE.L");
 
-const err = (t: string) => ({ content: [{ type: "text" as const, text: t }], isError: true });
-const ok = (v: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(v) }] });
-const day = (d?: string) => (d ? d.slice(0, 10) : d);
+export const err = (t: string) => ({ content: [{ type: "text" as const, text: t }], isError: true });
+export const ok = (v: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(v) }] });
+export const day = (d?: string) => (d ? d.slice(0, 10) : d);
 
-class UserError extends Error {}
+export class UserError extends Error {}
 
-function ticker(t: string): string {
+export function ticker(t: string): string {
   if (!TICKER_RE.test(t)) throw new UserError(`Invalid ticker: ${JSON.stringify(t)}`);
   return t.toUpperCase();
 }
-function rowId(n: number): string {
+export function rowId(n: number): string {
   if (!Number.isSafeInteger(n) || n <= 0) throw new UserError("id must be a positive integer");
   return String(n);
 }

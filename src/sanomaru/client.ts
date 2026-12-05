@@ -21,8 +21,8 @@ export class SanomaruClient {
     return res.json();
   }
 
-  /** Write call (POST/DELETE) to the Sanomaru write service. Returns parsed JSON if any. */
-  async write(method: "POST" | "DELETE", path: string, body?: unknown): Promise<any> {
+  /** Write call (POST/PUT/DELETE) to the Sanomaru write service. Returns parsed JSON if any. */
+  async write(method: "POST" | "PUT" | "DELETE", path: string, body?: unknown): Promise<any> {
     const res = await fetch(`${this.cfg.writeUrl}/${path}`, {
       method,
       headers: { Accept: "application/json", "Content-Type": "application/json", "User-Agent": "Kapal-MCP/0.1" },

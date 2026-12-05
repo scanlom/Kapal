@@ -11,6 +11,7 @@ import { registerWikiTools } from "./wiki/tools.js";
 import { SanomaruClient } from "./sanomaru/client.js";
 import { registerSanomaruTools } from "./sanomaru/tools.js";
 import { registerSimfinTools } from "./sanomaru/simfin.js";
+import { registerProjectionTools } from "./sanomaru/projections.js";
 
 const cfg = loadConfig();
 const resourceUrl = new URL(cfg.publicUrl + cfg.mcpPath);
@@ -44,6 +45,7 @@ function buildServer() {
   registerWikiTools(s, wiki);
   registerSanomaruTools(s, sanomaru);
   registerSimfinTools(s, sanomaru);
+  registerProjectionTools(s, sanomaru);
   return s;
 }
 
